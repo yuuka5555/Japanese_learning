@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日文學習測驗 - 分數</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        .score-container {
+            margin-top: 50px;
+            font-size: 24px;
+            color: #333;
+        }
+        .button-container {
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .wrong-answers-container {
+            margin-top: 40px;
+            text-align: left;
+            display: inline-block;
+            font-size: 18px;
+            color: #d9534f;
+        }
+        .wrong-answers-container h3 {
+            color: #d9534f;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>作答結果</h1>
+
+    <!-- 分數顯示區域 -->
+    <div class="score-container">
+        <p>您的得分為：{{ score }} 分</p>
+        <p>總題數：{{ total_questions }} 題</p>
+        <p>正確率：{{ accuracy }}%</p>
+    </div>
+
+    <!-- 錯誤題目顯示區域 -->
+    {% if wrong_answers %}
+    <div class="wrong-answers-container">
+        <h3>錯誤題目：</h3>
+        <ul>
+            {% for item in wrong_answers %}
+                <li>題目：{{ item['question'] }}<br>
+                    您的答案：{{ item['user_answer'] }}<br>
+                    正確答案：{{ item['correct_answer'] }}
+                </li>
+                <br>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- 回首頁按鈕 -->
+    <div class="button-container">
+        <a href="/"><button>回首頁</button></a>
+    </div>
+
+</body>
+</html>

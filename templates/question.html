@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日文學習測驗 - 題目 {{ num + 1 }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        .question-container {
+            margin: 20px 0;
+        }
+        .answer-input {
+            padding: 8px;
+            font-size: 16px;
+        }
+        .button-container {
+            margin-top: 20px;
+        }
+        button, input[type="submit"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>日文學習測驗</h1>
+
+    <!-- 題目區域 -->
+    <div class="question-container">
+        <p>{{ question }}</p>
+    </div>
+
+    <!-- 使用者輸入答案的表單 -->
+    <form action="{{ url_for('submit_answer') }}" method="post">
+        <input type="text" name="answer" class="answer-input" placeholder="請輸入答案">
+        <input type="hidden" name="question_id" value="{{ num }}">
+        <input type="hidden" name="quiz_type" value="{{ quiz_type }}">
+        <input type="submit" value="送出答案">
+    </form>
+
+    <!-- 下一題與上一題按鈕 -->
+    <div class="button-container">
+        {% if num > 0 %}
+            <a href="{{ url_for('question', num=num-1, quiz_type=quiz_type) }}"><button>上一題</button></a>
+        {% endif %}
+        {% if num < total - 1 %}
+            <a href="{{ url_for('question', num=num+1, quiz_type=quiz_type) }}"><button>下一題</button></a>
+        {% endif %}
+    </div>
+
+    <!-- 顯示分數-->
+    <form action="{{ url_for('cal_score', quiz_type=quiz_type) }}" method="post">
+        <div class="button-container">
+            <button type="done" name="done" value="done">完成作答</button>
+        </div>
+    </form>
+
+    <!-- 回首頁-->
+    <form action="/">
+        <div class="button-container">
+            <button type="return" name="return" value="return">回首頁</button>
+        </div>
+    </form>
+
+</body>
+</html>

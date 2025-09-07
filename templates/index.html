@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日文學習測驗 - 首頁</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>日文學習測驗 - 選擇題庫</h1>
+
+    <form action="/start_quiz" method="post">
+        <div class="button-container">
+            <button type="submit" name="quiz_type" value="hiragana">五十音練習題庫</button>
+            <button type="submit" name="quiz_type" value="textbook">課本練習題庫</button>
+            <button type="submit" name="quiz_type" value="custom">自訂單字題庫</button>
+        </div>
+    </form>
+
+    <h1>日文學習測驗 - 建立自訂題庫</h1>
+    
+    <form action="/show_build">
+        <div class="button-container">
+            <button type="submit" name="build" value="build">建立自訂題庫</button>
+        </div>
+    </form>
+
+    <h1>Contact me</h1>
+
+    <div class="button-container">
+        <a href = "/feedback"><button type="submit" name="feedback" value="feedback">意見反饋</button></a>
+    </div>
+
+</body>
+</html>
