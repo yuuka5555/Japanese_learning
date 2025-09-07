@@ -51,3 +51,10 @@ templates/
 
 - Email 發送功能需填入 Gmail 帳號與密碼，請於 [`main.py`](main.py) 的 `submit_feedback` 路由中設定。
 - 題庫資料需預先於 MongoDB 建立 `hiragana`、`textbook`、`custom` 三個 collection，並依格式存放題目與答案。
+
+
+## 預覽
+
+![](pic/preview0.png)
+![](pic/preview1.png)
+![](pic/preview2.png)
